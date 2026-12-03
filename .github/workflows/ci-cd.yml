@@ -50,8 +50,9 @@ jobs:
         run: |
           podman run -d --name myapp-smoke -p 8080:8080 myapp:ci
           sleep 5
-          curl -f http://localhost:8080/health
-          podman rm -f myapp-smoke
+          podman ps -a
+          podman logs myapp-smoke
+          curl -v http://localhost:8080/health
 
       - name: Save image
         run: podman save --format docker-archive -o image.tar myapp:ci

@@ -52,7 +52,8 @@ jobs:
           sleep 5
           podman ps -a
           podman logs myapp-smoke
-          curl -v http://localhost:8080/health
+          curl -4 -f http://127.0.0.1:8080/health
+          podman rm -f myapp-smoke
 
       - name: Save image
         run: podman save --format docker-archive -o image.tar myapp:ci

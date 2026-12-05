@@ -103,10 +103,12 @@ jobs:
           echo "${{ secrets.DOCKERHUB_TOKEN }}" | podman login docker.io --username "${{ secrets.DOCKERHUB_USERNAME }}" --password-stdin
 
 
+      
       - name: Push image
         run: |
-          podman tag myapp:latest docker.io/${{ vars.DOCKERHUB_USERNAME }}/myapp:${{ github.sha }}
-          podman tag myapp:latest docker.io/${{ vars.DOCKERHUB_USERNAME }}/myapp:latest
-          podman push docker.io/${{ vars.DOCKERHUB_USERNAME }}/myapp:${{ github.sha }}
-          podman push docker.io/${{ vars.DOCKERHUB_USERNAME }}/myapp:latest
+          podman tag myapp:latest docker.io/${{ secrets.DOCKERHUB_USERNAME }}/myapp:${{ github.sha }}
+          podman tag myapp:latest docker.io/${{ secrets.DOCKERHUB_USERNAME }}/myapp:latest
+          podman push docker.io/${{ secrets.DOCKERHUB_USERNAME }}/myapp:${{ github.sha }}
+          podman push docker.io/${{ secrets.DOCKERHUB_USERNAME }}/myapp:latest
+
 

@@ -98,9 +98,12 @@ jobs:
         run: podman build -t myapp:latest .
 
       
+    
       - name: Login to Docker Hub
+        env:
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
         run: |
-          echo "${{ secrets.DOCKERHUB_TOKEN }}" | podman login docker.io --username "${{ secrets.DOCKERHUB_USERNAME }}" --password-stdin
+          printf '%s' "$DOCKERHUB_TOKEN" | podman login docker.io --username frendymarbun --password-stdin
 
 
       

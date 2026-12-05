@@ -5,7 +5,7 @@ app = Flask(__name__)
 
 @app.route("/")
 def index():
-    return jsonify(message="Versi 2: Halo dari auto-update CI/CD!")
+    return jsonify(message="Versi 1: Halo dari pipeline CI/CD!")
 
 @app.route("/health")
 def health():
